@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User{
+  id String @id @default(uuid())
+  user String @unique
+  password String
+  correo String @unique
+  carrera String
+  level String
+  coins String @default("")
+  token String @default("")
+}
+
+
+model Room {
+  id          String   @id @default(uuid()) @map("Room")
+  name        String
+  description String
+  image       String
+  order       Int      @map("order")
+  puzzles     Puzzle[]
+
+  @@map("Room")
+}
+
+model Puzzle {
+  id          String   @id @default(uuid())
+  question    String
+  answer      String
+  coinsReward Int
+  roomId      String
+  room        Room     @relation(fields: [roomId], references: [id])
+}
+
+model UserProgress {
+  id         String   @id @default(uuid())
+  userId     String
+  roomId     String
+  puzzleId   String?
+  completed  Boolean  @default(false)
+  coinsEarned Int     @default(0)
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, roomId])
+}
+
+model misiones{
+  id String @id @default(uuid())
+  name String
+  description String
+  coins String
+}

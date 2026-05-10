@@ -1,0 +1,11 @@
+{
+  "idl": "file:///C:/Users/ASUS/Documentos/apps-uc/Sis_des_votacion/anchor/target/idl/workspace.json",
+  "scripts": {
+    "js": [
+      {
+        "from": "@codama/renderers-js",
+        "args": ["./app/generated/workspace"]
+      }
+    ]
+  }
+}

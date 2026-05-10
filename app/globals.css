@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --dp-950: #060d1a;
+  --dp-900: #0a1a2f;
+  --dp-800: #0f2440;
+  --dp-700: #162d50;
+  --dp-600: #1e3f6b;
+  --dp-500: #2a5091;
+  --dp-400: #4a78b8;
+  --dp-300: #6f95cc;
+  --dp-200: #a3bde0;
+  --dp-100: #d1def0;
+  --dp-50:  #eaf0f8;
+
+  --bg-page:    #eef2f6;
+  --bg-card:    #ffffff;
+  --bg-subtle:  #f2f5f9;
+  --border:     #d3dce6;
+  --border-2:   #c0cad6;
+  --border-3:   #b3bfcc;
+  --text-heading:  #0e1c2e;
+  --text-body:     #344658;
+  --text-secondary:#5a6f84;
+  --text-muted:    #7c8fa3;
+
+  --success:     #1e7a50;
+  --success-bg:  #e6f4ed;
+  --danger:      #b53b43;
+  --danger-bg:   #fceeef;
+  --danger-hover:#962e35;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, a, input, textarea, select {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #162d50;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #162d50;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* === Ambiente premium fantasy jungle === */
+
+@keyframes floatParticle {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  10% { opacity: 0.35; }
+  30% { transform: translateY(-15px) translateX(10px); opacity: 0.5; }
+  50% { transform: translateY(-30px) translateX(-6px); opacity: 0.4; }
+  70% { transform: translateY(-18px) translateX(14px); opacity: 0.45; }
+  90% { opacity: 0.2; }
+  100% { transform: translateY(-36px) translateX(6px); opacity: 0; }
+}
+
+@keyframes slowDrift {
+  0%, 100% { transform: translateX(0px) rotate(var(--drift-start, 0deg)); }
+  50% { transform: translateX(30px) rotate(var(--drift-end, 6deg)); }
+}
+
+@keyframes ambientGlow {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.08); }
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.28; }
+}
+
+.animate-floatParticle {
+  animation: floatParticle var(--particle-dur, 9s) ease-in-out infinite;
+}
+
+.animate-slowDrift {
+  animation: slowDrift var(--drift-dur, 18s) ease-in-out infinite;
+}
+
+.animate-ambientGlow {
+  animation: ambientGlow 5s ease-in-out infinite;
+}
+
+.animate-softPulse {
+  animation: softPulse 4s ease-in-out infinite;
+}
